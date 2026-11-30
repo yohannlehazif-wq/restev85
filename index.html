@@ -703,6 +703,13 @@ body:before{content:""!important;display:block!important;position:fixed!importan
 @media(max-width:390px){.app-page{padding-inline:11px!important}#page-home .row>div>.card-custom{min-height:128px!important}.direct-fds-links{grid-template-columns:1fr!important}.app-brand-logo{width:min(210px,67vw)!important}.nav-item{font-size:.51rem!important}}
 @media(min-width:768px){.app-page{padding:26px 24px 34px!important}#page-home .row>div{width:25%!important}.nav-bottom{width:min(720px,calc(100% - 32px))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}.theme-fab{right:max(22px,calc((100vw - 1080px)/2 - 68px))!important}}
 
+
+/* ===== RESTEV 2027.06 - NATIVE SMARTPHONE + SGH EMBEDDED ===== */
+.sgh-card{display:grid!important;grid-template-columns:74px 1fr auto!important;gap:14px!important;align-items:center!important;min-height:98px!important;padding:13px!important;border-radius:22px!important}.sgh-card:after{content:"›";font-size:2rem;font-weight:300;color:var(--m-muted);opacity:.55}.sgh-img{width:72px!important;height:72px!important;object-fit:contain!important;padding:3px!important;border-radius:16px!important;background:#fff!important;border:1px solid rgba(215,25,32,.14)!important;box-shadow:0 6px 18px rgba(21,61,112,.09)!important}.sgh-card b{font-size:.93rem}.sgh-card small{font-size:.73rem}.modal-body img[src^="data:image/svg"]{width:116px!important;height:116px!important;padding:7px;background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(21,61,112,.14)}
+.mobile-statusbar{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 14px;padding:8px 11px;border:1px solid var(--m-line);border-radius:15px;background:color-mix(in srgb,var(--m-card) 86%,transparent);color:var(--m-muted);font-size:.65rem;font-weight:750}.mobile-statusbar .online{display:flex;align-items:center;gap:6px;color:#178468}.mobile-statusbar .online:before{content:"";width:7px;height:7px;border-radius:99px;background:#20b486;box-shadow:0 0 0 4px rgba(32,180,134,.12)}
+.quick-scan-card{display:flex;align-items:center;gap:13px;margin:0 0 15px;padding:14px;border:0;border-radius:21px;width:100%;text-align:left;color:#fff;background:linear-gradient(135deg,var(--m-primary),var(--m-highlight));box-shadow:0 14px 32px color-mix(in srgb,var(--m-primary) 25%,transparent)}.quick-scan-icon{width:50px;height:50px;display:grid;place-items:center;flex:0 0 auto;border-radius:17px;background:rgba(255,255,255,.16);font-size:1.35rem}.quick-scan-card strong,.quick-scan-card small{display:block}.quick-scan-card small{opacity:.78;font-size:.7rem;margin-top:3px}.quick-scan-card:after{content:"›";margin-left:auto;font-size:2rem;line-height:1}.home-section-label{display:flex;justify-content:space-between;align-items:center;margin:20px 3px 11px}.home-section-label strong{font-size:.9rem;color:var(--m-text)}.home-section-label span{font-size:.62rem;color:var(--m-muted);text-transform:uppercase;letter-spacing:.08em}
+.app-page{animation:pageNative .28s cubic-bezier(.2,.8,.2,1)}@keyframes pageNative{from{opacity:0;transform:translateX(10px) scale(.99)}to{opacity:1;transform:none}}.nav-item{transition:transform .16s ease,background .16s ease!important}.nav-item:active{transform:scale(.88)!important}.card-custom{content-visibility:auto;contain-intrinsic-size:auto 130px}.app-topbar{position:sticky!important}.app-top-action{position:relative}.app-top-action:after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border:2px solid #fff;border-radius:50%;background:#f0b900}
+@media(max-width:390px){.sgh-card{grid-template-columns:64px 1fr auto!important}.sgh-img{width:62px!important;height:62px!important}.quick-scan-card{padding:12px}.mobile-statusbar{font-size:.59rem}}
 </style>
 </head>
 <body><div id="runtime-alert" class="runtime-alert" role="alert"></div>
@@ -733,7 +740,7 @@ body:before{content:""!important;display:block!important;position:fixed!importan
         <button type="button" class="btn-enter-premium" aria-label="Accéder à l’application RESTEV" data-eh="_eh3" style="">
             <span>Accéder à l’application</span>
         </button>
-        <div class="splash-version">RESTEV • Application prévention • Version 2027.05.0</div>
+        <div class="splash-version">RESTEV • Application prévention • Version 2027.06.0</div>
     </div>
 </div>
 
@@ -754,10 +761,13 @@ body:before{content:""!important;display:block!important;position:fixed!importan
 </div>
 
 <div id="page-home" class="app-page active-page">
+  <div class="mobile-statusbar"><span>RESTEV Prévention • 2027.06</span><span class="online">Services actifs</span></div>
     <div class="card-custom text-white border-0 mb-3" style="background: linear-gradient(135deg, var(--r-blue), #1e40af);">
         <h5 class="fw-bold mb-1">RESTEV 85</h5>
         <p id="inv-stats" class="small opacity-75 mb-0">Chargement de l'inventaire...</p>
     </div>
+    <button type="button" class="quick-scan-card" onclick="nav('page-scan', document.getElementById('nav-scan'))"><span class="quick-scan-icon"><i class="fa-solid fa-barcode"></i></span><span><strong>Scanner un produit</strong><small>Identifier le produit et rechercher sa FDS</small></span></button>
+    <div class="home-section-label"><strong>Mes outils de prévention</strong><span>Accès rapide</span></div>
     <div class="row g-2">
         <div class="col-6" data-eh="_eh4">
             <div class="card-custom text-center py-3 mb-0" style="background-color: #e3f2fd; border-left-color: #90caf9;"><i class="fa-solid fa-barcode fa-2x mb-2" style="color: #1e88e5;"></i><br><small class="fw-bold" style="font-size:0.75rem; color: #1e40af;">SCANNER FDS</small></div>
@@ -1530,7 +1540,7 @@ body:before{content:""!important;display:block!important;position:fixed!importan
 </nav>
 
 <script>
-const APP_VERSION = '2027.05.0';
+const APP_VERSION = '2027.06.0';
   const SUPABASE_URL = 'https://nklarbzamffhiwasxoph.supabase.co'; 
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5rbGFyYnphbWZmaGl3YXN4b3BoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc4MzI5MzQsImV4cCI6MjA5MzQwODkzNH0.Tjy3Z9Yf9FOn47yKqlqQNC9Xfmy_tMMLkfa4UUFdf6k'; 
 
@@ -1546,15 +1556,15 @@ const centres = [
 ];
 
 const sghData = [
-    { id: "SGH01", title: "Bombe Explosant", img: "SGH01_BombeExplosant.jpg", desc: "Matières explosives" },
-    { id: "SGH02", title: "Flamme", img: "SGH02_Flamme.jpg", desc: "Matières inflammables" },
-    { id: "SGH03", title: "Flamme sur Cercle", img: "SGH03_FlammeSurCercle.jpg", desc: "Matières comburantes" },
-    { id: "SGH04", title: "Bouteille de Gaz", img: "SGH04_BouteilleGaz.jpg", desc: "Gaz sous pression" },
-    { id: "SGH05", title: "Corrosion", img: "SGH05_Corrosion.jpg", desc: "Matières corrosives" },
-    { id: "SGH06", title: "Toxique", img: "SGH06.jpg", desc: "Toxicité aiguë" },
-    { id: "SGH07", title: "Point d'Exclamation", img: "SGH07_PointExclamation.jpg", desc: "Irritant / Sensibilisant" },
-    { id: "SGH08", title: "Danger pour la Santé", img: "SGH08_DangerSante.jpg", desc: "CMR / Danger long terme" },
-    { id: "SGH09", title: "Environnement", img: "SGH09_Environnement.jpg", desc: "Toxicité aquatique" }
+    { id: "SGH01", title: "Bombe Explosant", img: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2214%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2274%22%20height%3D%2274%22%20transform%3D%22rotate%2845%2055%2055%29%22%20fill%3D%22white%22%20stroke%3D%22%23d71920%22%20stroke-width%3D%227%22%2F%3E%3Cg%20stroke%3D%22%23111%22%20stroke-width%3D%225%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M38%2061l18-14M55%2060l17-4M42%2045l8-18M66%2043l9-16M64%2059l16%2012%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2255%22%20r%3D%227%22%20fill%3D%22%23111%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", desc: "Matières explosives" },
+    { id: "SGH02", title: "Flamme", img: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2214%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2274%22%20height%3D%2274%22%20transform%3D%22rotate%2845%2055%2055%29%22%20fill%3D%22white%22%20stroke%3D%22%23d71920%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M52%2079c-17-10-19-29-7-43%202%2010%208%2011%2010%204%203-10-3-18%205-28%202%2012%2017%2020%2018%2037%201%2017-11%2030-26%2030zm5-8c8-4%2010-13%205-20-1%206-7%207-8%2012-1%203%200%206%203%208z%22%20fill%3D%22%23111%22%2F%3E%3C%2Fsvg%3E", desc: "Matières inflammables" },
+    { id: "SGH03", title: "Flamme sur Cercle", img: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2214%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2274%22%20height%3D%2274%22%20transform%3D%22rotate%2845%2055%2055%29%22%20fill%3D%22white%22%20stroke%3D%22%23d71920%22%20stroke-width%3D%227%22%2F%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2267%22%20r%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%226%22%2F%3E%3Cpath%20d%3D%22M54%2051c-11-7-11-19-3-28%201%207%206%207%207%203%202-6-2-11%204-17%201%208%2011%2013%2012%2024%200%209-7%2016-20%2018z%22%20fill%3D%22%23111%22%2F%3E%3C%2Fsvg%3E", desc: "Matières comburantes" },
+    { id: "SGH04", title: "Bouteille de Gaz", img: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2214%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2274%22%20height%3D%2274%22%20transform%3D%22rotate%2845%2055%2055%29%22%20fill%3D%22white%22%20stroke%3D%22%23d71920%22%20stroke-width%3D%227%22%2F%3E%3Cg%20fill%3D%22%23111%22%3E%3Crect%20x%3D%2239%22%20y%3D%2223%22%20width%3D%2233%22%20height%3D%2259%22%20rx%3D%228%22%20transform%3D%22rotate%28-20%2055%2052%29%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%2217%22%20width%3D%2213%22%20height%3D%2210%22%20rx%3D%222%22%20transform%3D%22rotate%28-20%2049%2022%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", desc: "Gaz sous pression" },
+    { id: "SGH05", title: "Corrosion", img: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2214%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2274%22%20height%3D%2274%22%20transform%3D%22rotate%2845%2055%2055%29%22%20fill%3D%22white%22%20stroke%3D%22%23d71920%22%20stroke-width%3D%227%22%2F%3E%3Cg%20fill%3D%22%23111%22%3E%3Cpath%20d%3D%22M18%2072h35v8H18zM69%2072h26v8H69zM27%2057c10%202%2018%205%2025%2012H24zM71%2057c7%200%2015%203%2022%2012H70z%22%2F%3E%3Cpath%20d%3D%22M22%2030l32%2010-3%209-32-10zM61%2027l30%2011-3%209-30-11z%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2256%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2254%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", desc: "Matières corrosives" },
+    { id: "SGH06", title: "Toxique", img: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2214%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2274%22%20height%3D%2274%22%20transform%3D%22rotate%2845%2055%2055%29%22%20fill%3D%22white%22%20stroke%3D%22%23d71920%22%20stroke-width%3D%227%22%2F%3E%3Cg%20fill%3D%22%23111%22%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2245%22%20r%3D%2219%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2241%22%20r%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2241%22%20r%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M50%2054h11v5H50zM23%2077l62-34%205%208-62%2034zM23%2051l62%2034%205-8-62-34z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", desc: "Toxicité aiguë" },
+    { id: "SGH07", title: "Point d'Exclamation", img: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2214%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2274%22%20height%3D%2274%22%20transform%3D%22rotate%2845%2055%2055%29%22%20fill%3D%22white%22%20stroke%3D%22%23d71920%22%20stroke-width%3D%227%22%2F%3E%3Cg%20fill%3D%22%23111%22%3E%3Crect%20x%3D%2250%22%20y%3D%2223%22%20width%3D%2211%22%20height%3D%2240%22%20rx%3D%225%22%2F%3E%3Ccircle%20cx%3D%2255.5%22%20cy%3D%2275%22%20r%3D%227%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", desc: "Irritant / Sensibilisant" },
+    { id: "SGH08", title: "Danger pour la Santé", img: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2214%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2274%22%20height%3D%2274%22%20transform%3D%22rotate%2845%2055%2055%29%22%20fill%3D%22white%22%20stroke%3D%22%23d71920%22%20stroke-width%3D%227%22%2F%3E%3Cg%20fill%3D%22%23111%22%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2231%22%20r%3D%2211%22%2F%3E%3Cpath%20d%3D%22M31%2082c2-25%2010-39%2024-39s22%2014%2024%2039z%22%2F%3E%3Cpath%20d%3D%22M55%2048l4%209%2010-2-7%208%206%209-13-5-13%205%206-9-7-8%2010%202z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", desc: "CMR / Danger long terme" },
+    { id: "SGH09", title: "Environnement", img: "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%20110%22%3E%3Crect%20width%3D%22110%22%20height%3D%22110%22%20rx%3D%2214%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2274%22%20height%3D%2274%22%20transform%3D%22rotate%2845%2055%2055%29%22%20fill%3D%22white%22%20stroke%3D%22%23d71920%22%20stroke-width%3D%227%22%2F%3E%3Cg%20fill%3D%22%23111%22%3E%3Cpath%20d%3D%22M29%2075h56v5H29zM48%2072l7-42%206%2042zM55%2037L38%2050h17zM59%2044l18%2013H59z%22%2F%3E%3Cpath%20d%3D%22M66%2070c9-12%2021-12%2029%200-8%2010-20%2010-29%200zm27%200l8-7v14z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", desc: "Toxicité aquatique" }
 ];
 
 const detailsSGH = {
@@ -2056,7 +2066,7 @@ function toggleArchives(){
 function renderSGH() {
     document.getElementById('sgh-list').innerHTML = sghData.map(s => `
         <div class="card-custom sgh-card" data-bs-toggle="modal" data-bs-target="#modal-${s.id}">
-            <img src="${s.img}" class="sgh-img" onerror="this.src='https://placehold.co/65?text=SGH'">
+            <img src="${s.img}" class="sgh-img" >
             <div><b class="text-dark">${s.title}</b><br><small class="text-muted">${s.desc}</small></div>
         </div>`).join('');
 
@@ -2069,7 +2079,7 @@ function renderSGH() {
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body small">
-                        <div class="text-center mb-3"><img src="${s.img}" style="width:70px" onerror="this.src='https://placehold.co/70?text=SGH'"></div>
+                        <div class="text-center mb-3"><img src="${s.img}" style="width:70px" ></div>
                         <p><b>Type de Danger :</b> <span class="text-danger">${detailsSGH[s.id]?.danger || 'Inconnu'}</span></p>
                         <p><b>Risques principaux :</b> ${detailsSGH[s.id]?.risques || '-'}</p>
                         <div class="p-2 bg-light rounded border border-warning fw-semibold">${detailsSGH[s.id]?.prevention || '-'}</div>
