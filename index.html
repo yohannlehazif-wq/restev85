@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SafeCheck Pro — Conformité Sécurité Quotidienne TPE/PME</title>
+    <title>RESTEV Prévention Vendée — Portail entreprise et salariés</title>
     <style>
         :root {
             --bg-page: #F8FAFC;
@@ -720,59 +720,57 @@
                 display: none !important;
             }
         }
-    </style>
+    
+:root{--restev-blue:#356eb7;--restev-blue-dark:#245494;--restev-pink:#c72b83;--restev-teal:#79c7c3;--restev-yellow:#f4bd00;}
+header{background:#fff;color:var(--text-main);border-bottom:4px solid var(--restev-blue);box-shadow:0 4px 18px rgba(53,110,183,.12)}
+.restev-logo{width:205px;height:auto;display:block}.brand-title{color:var(--restev-blue-dark)}.brand-title span{color:var(--restev-pink)}.brand-sub{color:#64748b}
+.role-switch{display:inline-flex;background:#eef5fc;padding:4px;border-radius:12px;border:1px solid #cfe0f3}.role-switch button{border:0;background:transparent;color:var(--restev-blue-dark);padding:8px 11px;border-radius:9px;font-weight:700;cursor:pointer}.role-switch button.active-role{color:#fff;background:linear-gradient(135deg,var(--restev-blue),var(--restev-blue-dark))}
+.nav-tab.active{background:var(--restev-blue);color:#fff}.btn-primary{background:var(--restev-blue)}.btn-primary:hover{background:var(--restev-blue-dark)}.btn-emerald,.btn-restev{background:linear-gradient(135deg,var(--restev-blue),var(--restev-pink));color:#fff}.badge-restev{background:#e8f1fb;color:var(--restev-blue-dark)}
+.autopilot-card{background:linear-gradient(135deg,var(--restev-blue-dark),var(--restev-blue) 58%,var(--restev-pink))}.employee-hero{padding:24px;border-radius:20px;color:#fff;background:linear-gradient(135deg,var(--restev-blue-dark),var(--restev-blue) 58%,var(--restev-pink));box-shadow:var(--shadow-md)}.employee-hero h1{color:#fff;font-size:1.75rem;margin:8px 0}.employee-hero p{max-width:760px}.badge-white{background:#fff;color:var(--restev-blue-dark)}
+.photo-upload{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px dashed #bfd5ee;background:#f6faff;border-radius:14px;padding:14px;margin:14px 0;cursor:pointer}.photo-upload input{display:none}.photo-upload span{font-weight:800;color:var(--restev-blue-dark)}.photo-upload small{color:#64748b}.consent{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;margin:12px 0}.btn-large{width:100%;padding:14px;font-size:.95rem}.safety-steps{display:grid;gap:10px;margin-top:14px}.safety-steps div{display:flex;align-items:center;gap:12px;background:#f6faff;padding:10px;border-radius:12px}.safety-steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--restev-blue);color:#fff}.emergency-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.emergency-grid a{text-decoration:none;text-align:center;padding:12px 6px;border-radius:12px;background:#fff2f7;color:#9e1d63;border:1px solid #f3c4dc}.emergency-grid b{display:block;font-size:1.25rem}.emergency-grid span{font-size:.68rem}
+@media(max-width:700px){.header-top{align-items:flex-start}.restev-logo{width:170px}.brand-title,.brand-sub{display:none}.header-actions{width:100%}.role-switch{width:100%}.role-switch button{flex:1}.header-actions>.btn{flex:1}.card{padding:15px}.employee-hero{padding:18px}.form-grid{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+
+.territory-card{border-top:5px solid var(--restev-teal)}.risk-preview{margin-top:14px;padding:13px;border-radius:12px;background:#f6faff;border:1px solid #d5e5f5}.risk-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.risk-tag{font-size:.74rem;font-weight:700;padding:5px 9px;border-radius:999px;background:#fff2f7;color:#9e1d63;border:1px solid #f1c5dc}.profile-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}.profile-summary div{background:#fff;border:1px solid #d5e5f5;border-radius:10px;padding:9px}.profile-summary small{display:block;color:#64748b}.profile-summary b{color:var(--restev-blue-dark)}
+
+.trade-selector{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:12px;padding:14px;margin-bottom:12px;background:#eef5fc;border:1px solid #cfe0f3;border-radius:14px}.trade-info{margin:0 0 12px;padding:10px 12px;border-left:4px solid #356eb7;background:#f8fbff;border-radius:8px;font-size:.8rem;color:#334155}.check-row span small{display:block;color:#64748b;font-weight:500;margin-top:3px}.check-row.state-na{opacity:.65;background:#f1f5f9}.toggle-pair button.sel-na{background:#64748b;color:#fff;border-color:#64748b}@media(max-width:700px){.trade-selector{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
     <div id="toast-stack" class="toast-stack no-print"></div>
 
     <!-- ===================================================================== -->
-    <!-- EN-TÊTE & SÉLECTEUR FREE / PREMIUM                                    -->
+    <!-- EN-TÊTE & SÉLECTEUR FREE / COMPLET                                    -->
     <!-- ===================================================================== -->
     <header class="no-print">
         <div class="header-top">
             <div class="brand">
-                <!-- Logo SVG SafeCheck Pro : Bouclier + Cadenas + Coche Émeraude -->
-                <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SafeCheck Pro">
-                    <path d="M24 3L41 10V23.5C41 34.2 33.8 42.6 24 45.5C14.2 42.6 7 34.2 7 23.5V10L24 3Z" fill="#1E293B" stroke="#10B981" stroke-width="2.5"/>
-                    <rect x="18" y="21" width="12" height="10" rx="2" stroke="#FBBF24" stroke-width="2"/>
-                    <path d="M20.5 21V18.5C20.5 16.6 22.1 15 24 15C25.9 15 27.5 16.6 27.5 18.5V21" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M14 27L20.5 33.5L35.5 18.5" stroke="#10B981" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <div>
-                    <div class="brand-title">SafeCheck <span>Pro</span></div>
-                    <div class="brand-sub">Atelier &amp; Services Vendée SAS • Conformité Code du travail</div>
-                </div>
+                <img class="restev-logo" src="data:image/png;base64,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" alt="Logo RESTEV 85">
+                  <div><div class="brand-title">RESTEV <span>Prévention</span></div><div class="brand-sub">Portail prévention partagé entreprise / salariés</div></div>
             </div>
 
             <div class="header-actions">
-                <div class="plan-switch" role="group" aria-label="Mode d'abonnement">
-                    <button id="btn-plan-free" onclick="setPlan('free')">Mode Free (Découverte)</button>
-                    <button id="btn-plan-premium" onclick="setPlan('premium')">Mode Premium Illimité (24 €/mois)</button>
-                </div>
-                <button onclick="openDuerpSynthesis()" class="btn btn-sm btn-outline">Synthèse DUERP</button>
+                <div class="role-switch" role="group" aria-label="Choix de l'espace">
+                      <button id="btn-role-manager" class="active-role" onclick="setRole('manager')">Dirigeant / Responsable</button>
+                      <button id="btn-role-employee" onclick="setRole('employee')">Salarié</button>
+                  </div>
+                  <button onclick="openDuerpSynthesis()" class="btn btn-sm btn-outline">Synthèse DUERP</button>
                 <button onclick="resetDemo()" class="btn btn-sm btn-outline" title="Réinitialiser les données de démo">Réinitialiser</button>
             </div>
         </div>
 
         <nav class="main-nav">
             <div class="nav-inner">
-                <button class="nav-tab active" data-tab="daily" onclick="switchTab('daily')">1. Quotidien &amp; Pilote Auto</button>
-                <button class="nav-tab" data-tab="onboarding" onclick="switchTab('onboarding')">2. Accueil Sécurité (L.4141-2)</button>
-                <button class="nav-tab" data-tab="talks" onclick="switchTab('talks')">3. Causeries Express</button>
-                <button class="nav-tab" data-tab="chemicals" onclick="switchTab('chemicals')">4. Chimie, Scan CMR &amp; QR Postes</button>
-                <button class="nav-tab" data-tab="vgp" onclick="switchTab('vgp')">5. Registre VGP &amp; DUERP</button>
+                <button class="nav-tab active" data-tab="daily" data-role="manager" onclick="switchTab('daily')">1. Quotidien &amp; Pilote Auto</button>
+                <button class="nav-tab" data-tab="onboarding" data-role="manager" onclick="switchTab('onboarding')">2. Accueil Sécurité (L.4141-2)</button>
+                <button class="nav-tab" data-tab="talks" data-role="manager" onclick="switchTab('talks')">3. Causeries Express</button>
+                <button class="nav-tab" data-tab="chemicals" data-role="manager" onclick="switchTab('chemicals')">4. Chimie, Scan CMR &amp; QR Postes</button>
+                <button class="nav-tab" data-tab="vgp" data-role="manager" onclick="switchTab('vgp')">5. Registre VGP &amp; DUERP</button><button class="nav-tab" data-tab="employee" data-role="employee" onclick="switchTab('employee')">📣 Signaler une situation</button>
             </div>
         </nav>
     </header>
 
-    <!-- Bandeau d'état Free vs Premium -->
-    <div id="plan-banner" class="plan-banner is-free no-print">
-        <div class="plan-banner-inner">
-            <span id="plan-banner-msg"></span>
-            <button id="plan-banner-action" class="btn-link" onclick="togglePlan()"></button>
-        </div>
-    </div>
+    
 
     <!-- ===================================================================== -->
     <!-- CONTENU PRINCIPAL (5 ONGLETS)                                         -->
@@ -783,6 +781,19 @@
         <!-- ONGLET 1 : QUOTIDIEN & PILOTE AUTO                                -->
         <!-- ================================================================= -->
         <section id="panel-daily" class="view-panel active">
+<div class="card territory-card">
+ <div class="card-header"><div><span class="badge badge-restev">Paramétrage territorial RESTEV</span><h2 style="margin-top:7px">Profil de l'entreprise vendéenne</h2><p class="subtitle">Les choix adaptent les métiers, risques, contrôles et remontées proposés dans l'application.</p></div><span id="profile-status" class="badge badge-amber">À configurer</span></div>
+ <div class="form-grid">
+  <div class="field"><label>Centre RESTEV *</label><select id="profile-centre"><option value="">Sélectionner</option><option>La Roche-sur-Yon</option><option>Les Essarts</option><option>Les Herbiers</option><option>Montaigu</option></select></div>
+  <div class="field"><label>Commune *</label><select id="profile-commune"><option value="">Sélectionner une commune</option></select></div>
+  <div class="field"><label>Secteur d'activité *</label><select id="profile-sector" onchange="updateSectorProfile()"><option value="">Sélectionner un secteur</option></select></div>
+  <div class="field"><label>Métier / activité principale *</label><select id="profile-job"><option value="">Choisir d'abord un secteur</option></select></div>
+  <div class="field"><label>Effectif</label><select id="profile-size"><option>1 à 10 salariés</option><option>11 à 49 salariés</option><option>50 à 199 salariés</option><option>200 salariés et plus</option></select></div>
+  <div class="field"><label>Organisation</label><select id="profile-org"><option>Site fixe</option><option>Chantiers / interventions extérieures</option><option>Multi-sites</option><option>Travail itinérant</option><option>Mixte</option></select></div>
+ </div>
+ <div id="sector-risk-preview" class="risk-preview"><p class="subtitle">Sélectionnez un secteur pour afficher les principaux risques à intégrer.</p></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn btn-restev" onclick="saveCompanyProfile()">Enregistrer le profil</button></div>
+</div>
             <!-- Pilote Automatique — Résumé Hebdomadaire du Lundi Matin -->
             <div class="autopilot-card">
                 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px;">
@@ -794,7 +805,7 @@
                         </p>
                     </div>
                     <button onclick="sendWeeklyDigestPreview()" class="btn btn-sm btn-emerald">
-                        Aperçu rapport lundi 8h (Premium)
+                        Aperçu du rapport hebdomadaire
                     </button>
                 </div>
 
@@ -828,7 +839,7 @@
                     <span class="badge badge-slate" id="daily-log-count">0 visite enregistrée</span>
                 </div>
 
-                <div class="list-stack" id="daily-checklist-rows">
+                <div class="trade-selector"><div class="field"><label>Secteur d’activité</label><select id="daily-sector" onchange="populateDailyJobs()"></select></div><div class="field"><label>Métier / poste contrôlé</label><select id="daily-job" onchange="applyTradeChecklist()"></select></div><div class="field"><label>Type de contrôle</label><select id="daily-context" onchange="applyTradeChecklist()"><option value="start">Prise de poste</option><option value="visit">Visite terrain responsable</option><option value="mobile">Chantier / intervention extérieure</option></select></div></div><div id="daily-trade-info" class="trade-info"></div><div class="list-stack" id="daily-checklist-rows">
                     <div class="check-row state-ok" data-idx="0">
                         <span style="font-size:0.86rem; font-weight:600;">1. Extincteurs visibles, accessibles &amp; issues de secours dégagées</span>
                         <div class="toggle-pair">
@@ -912,7 +923,7 @@
                         <h2>Accueil Sécurité &amp; Formation Renforcée</h2>
                         <p class="subtitle">Conformité Code du travail : accueil général (Art. L.4141-2) et poste à risques particuliers (Art. L.4154-2).</p>
                     </div>
-                    <span class="badge badge-slate" id="quota-onboarding">Free : 1 / 2</span>
+                    <span class="badge badge-slate" id="quota-onboarding">Gratuit : 1 / 2</span>
                 </div>
 
                 <div class="form-grid">
@@ -1011,7 +1022,7 @@
                         <h2>Causerie Sécurité Express (Quart d'heure Sécurité — 3 min)</h2>
                         <p class="subtitle">Choisissez un thème prêt à lire sur le terrain, ajoutez les présents et faites signer sur écran en 20 secondes.</p>
                     </div>
-                    <span class="badge badge-slate" id="quota-talks">Free : 1 / 1</span>
+                    <span class="badge badge-slate" id="quota-talks">Gratuit : 1 / 1</span>
                 </div>
 
                 <div class="form-grid">
@@ -1142,8 +1153,8 @@
                         <p class="subtitle">Chaque produit dispose d'une notice de poste A4 et d'une étiquette QR Code « Scannez avant d'utiliser ».</p>
                     </div>
                     <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                        <span class="badge badge-slate" id="quota-chemicals">Free : 2 / 2</span>
-                        <span class="badge badge-emerald" id="quota-qr">QR Actifs : 1 / 1 (Free)</span>
+                        <span class="badge badge-slate" id="quota-chemicals">Gratuit : 2 / 2</span>
+                        <span class="badge badge-emerald" id="quota-qr">QR Actifs : 1 / 1 (Gratuit)</span>
                     </div>
                 </div>
 
@@ -1186,7 +1197,7 @@
                         <h2>Registre VGP &amp; Levée des Réserves (Art. L.4711-1 &amp; R.4323-23)</h2>
                         <p class="subtitle">Périodicités réglementaires françaises, étiquette QR machine et preuve de levée de réserves (Apave, Dekra, Bureau Veritas, Socotec).</p>
                     </div>
-                    <span class="badge badge-slate" id="quota-vgp">Free : 2 / 3</span>
+                    <span class="badge badge-slate" id="quota-vgp">Gratuit : 2 / 3</span>
                 </div>
 
                 <div class="form-grid">
@@ -1252,7 +1263,32 @@
             </div>
         </section>
 
-    </main>
+    
+<section id="panel-employee" class="view-panel">
+  <div class="employee-hero"><span class="badge badge-white">Espace salarié</span><h1>Je signale, l'entreprise agit</h1><p>Une remontée simple, possible avec ou sans nom. En cas de danger grave et imminent, éloignez-vous de la zone et prévenez immédiatement votre responsable.</p></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><div><h2>Signaler une situation</h2><p class="subtitle">Danger, presque-accident, matériel défectueux ou idée d'amélioration.</p></div><span class="badge badge-restev">Confidentiel</span></div>
+      <div class="form-grid">
+        <div class="field"><label>Type de remontée *</label><select id="emp-type"><option>Situation dangereuse</option><option>Presqu'accident</option><option>Matériel défectueux</option><option>Risque chimique</option><option>Idée d'amélioration</option></select></div>
+        <div class="field"><label>Urgence *</label><select id="emp-urgency"><option value="normal">À étudier</option><option value="high">À traiter rapidement</option><option value="critical">Danger grave / immédiat</option></select></div>
+        <div class="field"><label>Lieu / poste *</label><input id="emp-zone" type="text" placeholder="Ex : quai, atelier, véhicule..."></div>
+        <div class="field"><label>Nom (facultatif)</label><input id="emp-name" type="text" placeholder="Laisser vide pour rester anonyme"></div>
+      </div>
+      <div class="field" style="margin-top:14px"><label>Ce qui a été observé *</label><textarea id="emp-desc" rows="4" placeholder="Décrivez les faits, sans jugement : quoi, où, quand..."></textarea></div>
+      <div class="field" style="margin-top:14px"><label>Suggestion ou mesure immédiate</label><textarea id="emp-suggestion" rows="2" placeholder="Ex : baliser la zone, remplacer le câble..."></textarea></div>
+      <label class="photo-upload"><input id="emp-photo" type="file" accept="image/*" capture="environment"><span>📷 Ajouter une photo</span><small id="emp-photo-name">Aucune photo sélectionnée</small></label>
+      <label class="consent"><input id="emp-consent" type="checkbox"> Je confirme que cette remontée décrit une situation réelle.</label>
+      <button onclick="submitEmployeeReport()" class="btn btn-restev btn-large">Envoyer la remontée</button>
+    </div>
+    <div>
+      <div class="card"><h2>Mes repères sécurité</h2><div class="safety-steps"><div><b>1</b><span>Je me mets en sécurité</span></div><div><b>2</b><span>J'alerte mon responsable</span></div><div><b>3</b><span>Je décris les faits</span></div><div><b>4</b><span>Je propose si possible</span></div></div></div>
+      <div class="card" style="margin-top:16px"><h3>Numéros d'urgence</h3><div class="emergency-grid"><a href="tel:112"><b>112</b><span>Urgence européenne</span></a><a href="tel:15"><b>15</b><span>SAMU</span></a><a href="tel:18"><b>18</b><span>Pompiers</span></a></div></div>
+      <div class="card" style="margin-top:16px"><h3>Suivi des remontées</h3><div id="employee-report-history" class="list-stack"></div></div>
+    </div>
+  </div>
+</section>
+</main>
 
     <!-- ===================================================================== -->
     <!-- MODALE DOCUMENT A4 IMPRIMABLE (ATTESTATION / NOTICE / QR / DUERP)    -->
@@ -1262,7 +1298,7 @@
             <div class="modal-top no-print">
                 <strong id="print-modal-title" style="font-size:0.9rem;">Aperçu Document A4</strong>
                 <div style="display:flex; gap:8px;">
-                    <button onclick="triggerPrintExport()" class="btn btn-sm btn-emerald">Imprimer / PDF (Premium)</button>
+                    <button onclick="triggerPrintExport()" class="btn btn-sm btn-emerald">Imprimer / PDF</button>
                     <button onclick="closeModal('print-modal')" class="btn btn-sm btn-outline">Fermer</button>
                 </div>
             </div>
@@ -1284,19 +1320,19 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODALE UPGRADE PREMIUM (DÉCLENCHÉE SUR QUOTA FREE OU EXPORT A4)       -->
+    <!-- MODALE UPGRADE COMPLET (DÉCLENCHÉE SUR QUOTA FREE OU EXPORT A4)       -->
     <!-- ===================================================================== -->
-    <div id="upgrade-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div id="upgrade-modal" class="modal-backdrop no-print hidden" role="dialog" aria-modal="true">
         <div class="modal-box modal-sm">
             <div class="modal-top">
-                <strong style="font-size:0.9rem;">Passez à SafeCheck Pro Premium</strong>
+                <strong style="font-size:0.9rem;">Passez à RESTEV Prévention Complet</strong>
                 <button onclick="closeModal('upgrade-modal')" class="btn btn-sm btn-outline">Fermer</button>
             </div>
             <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
-                <span class="badge badge-amber" style="align-self:flex-start;">Limite du Mode Free atteinte</span>
+                <span class="badge badge-amber" style="align-self:flex-start;">Limite du Mode standard atteinte</span>
                 <h3 id="upgrade-reason-title" style="font-size:1.1rem;">Débloquez l'usage quotidien illimité</h3>
                 <p style="font-size:0.84rem; color:var(--text-muted);">
-                    Le <strong>Mode Free</strong> permet de tester les réflexes terrain. Avec <strong>SafeCheck Pro Premium (24 € HT / mois)</strong>, toute votre équipe travaille sans limite :
+                    Le <strong>Mode standard</strong> permet de tester les réflexes terrain. Avec <strong>RESTEV Prévention Complet (gratuit)</strong>, toute votre équipe travaille sans limite :
                 </p>
                 <ul style="font-size:0.82rem; color:var(--text-main); list-style:none; display:flex; flex-direction:column; gap:7px;">
                     <li>✓ <strong>Accueils sécurité &amp; intérimaires illimités</strong> (Art. L.4141-2 &amp; L.4154-2)</li>
@@ -1305,11 +1341,11 @@
                     <li>✓ <strong>Exports A4 / PDF officiels</strong> + <strong>Pilote Automatique du lundi matin</strong></li>
                 </ul>
                 <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
-                    <button onclick="activatePremiumNow()" class="btn btn-emerald" style="width:100%;">
-                        Activer le Mode Premium Illimité (24 €/mois)
+                    <button onclick="activateCompletNow()" class="btn btn-emerald" style="width:100%;">
+                        Activer le Mode Application complète (gratuit)
                     </button>
                     <button onclick="closeModal('upgrade-modal')" class="btn btn-outline" style="width:100%;">
-                        Continuer en Mode Free
+                        Continuer en Mode standard
                     </button>
                 </div>
             </div>
@@ -1320,7 +1356,7 @@
     <!-- JAVASCRIPT AUTONOME                                                   -->
     <!-- ===================================================================== -->
     <script>
-        const STORAGE_KEY = 'safecheck_pro_daily_v1';
+        const STORAGE_KEY = 'restev_prevention_metiers_v2026_12_02_1';
 
         const FREE_LIMITS = {
             onboarding: 2,
@@ -1413,7 +1449,9 @@
         };
 
         const defaultState = {
-            plan: 'free',
+            plan: 'premium',
+              role: 'manager',
+              employeeReports: [],
             dailyChecks: [
                 {
                     id: 'CHK-01',
@@ -1505,6 +1543,8 @@
         };
 
         let state = loadState();
+          state.plan = 'premium';
+          state.employeeReports = state.employeeReports || [];
         let dailyAnswers = ['OK', 'OK', 'OK', 'OK'];
         let draftParticipants = ['Lucas Bernard', 'Sophie Martin'];
 
@@ -1531,22 +1571,22 @@
         }
 
         // ---------------------------------------------------------------------
-        // GESTION FREEMIUM / PREMIUM
+        // GESTION FREEMIUM / COMPLET
         // ---------------------------------------------------------------------
         function setPlan(plan) {
             state.plan = plan === 'premium' ? 'premium' : 'free';
             saveState();
             renderAll();
             showToast(state.plan === 'premium'
-                ? 'Mode Premium Illimité activé (24 €/mois).'
-                : 'Mode Free (Découverte) activé.', 'info');
+                ? 'Mode Application complète activé (gratuit).'
+                : 'Mode standard (Découverte) activé.', 'info');
         }
 
         function togglePlan() {
             setPlan(state.plan === 'premium' ? 'free' : 'premium');
         }
 
-        function activatePremiumNow() {
+        function activateCompletNow() {
             closeModal('upgrade-modal');
             setPlan('premium');
         }
@@ -1573,30 +1613,30 @@
 
             if (isPrem) {
                 banner.className = 'plan-banner is-premium no-print';
-                msg.innerHTML = '<strong>Mode Premium Illimité actif (24 € HT/mois) :</strong> QR codes postes illimités, causeries illimitées, exports A4 PDF et Pilote Automatique du lundi matin débloqués.';
-                act.textContent = 'Tester les limites du Mode Free';
+                msg.innerHTML = '<strong>Mode Application complète actif (24 € HT/mois) :</strong> QR codes postes illimités, causeries illimitées, exports A4 PDF et Pilote Automatique du lundi matin débloqués.';
+                act.textContent = 'Tester les limites du Mode standard';
             } else {
                 banner.className = 'plan-banner is-free no-print';
-                msg.innerHTML = '<strong>Mode Free (Découverte) :</strong> 2 accueils, 1 causerie, 1 QR code poste actif, 2 produits chimiques et 3 équipements VGP inclus.';
-                act.textContent = 'Passer en Illimité (24 €/mois)';
+                msg.innerHTML = '<strong>Mode standard (Découverte) :</strong> 2 accueils, 1 causerie, 1 QR code poste actif, 2 produits chimiques et 3 équipements VGP inclus.';
+                act.textContent = 'Passer en Illimité (gratuit)';
             }
 
             const activeQr = getActiveQrCount();
             document.getElementById('quota-onboarding').textContent = isPrem
                 ? `${state.onboarding.length} accueil(s) • Illimité`
-                : `Free : ${state.onboarding.length} / ${FREE_LIMITS.onboarding}`;
+                : `Gratuit : ${state.onboarding.length} / ${FREE_LIMITS.onboarding}`;
             document.getElementById('quota-talks').textContent = isPrem
                 ? `${state.talks.length} causerie(s) • Illimité`
-                : `Free : ${state.talks.length} / ${FREE_LIMITS.talks}`;
+                : `Gratuit : ${state.talks.length} / ${FREE_LIMITS.talks}`;
             document.getElementById('quota-chemicals').textContent = isPrem
                 ? `${state.chemicals.length} produit(s) • Illimité`
-                : `Free : ${state.chemicals.length} / ${FREE_LIMITS.chemicals}`;
+                : `Gratuit : ${state.chemicals.length} / ${FREE_LIMITS.chemicals}`;
             document.getElementById('quota-qr').textContent = isPrem
                 ? `QR Actifs : ${activeQr} • Illimité`
-                : `QR Actifs : ${activeQr} / ${FREE_LIMITS.qr} (Free)`;
+                : `QR Actifs : ${activeQr} / ${FREE_LIMITS.qr} (Gratuit)`;
             document.getElementById('quota-vgp').textContent = isPrem
                 ? `${state.vgp.length} équipement(s) • Illimité`
-                : `Free : ${state.vgp.length} / ${FREE_LIMITS.vgp}`;
+                : `Gratuit : ${state.vgp.length} / ${FREE_LIMITS.vgp}`;
         }
 
         // ---------------------------------------------------------------------
@@ -1618,14 +1658,7 @@
             document.getElementById(id).classList.remove('open');
         }
 
-        function triggerPrintExport() {
-            if (state.plan !== 'premium') {
-                closeModal('print-modal');
-                openUpgradeModal('L\'impression et l\'export PDF A4 sont inclus dans le Mode Premium (24 €/mois)');
-                return;
-            }
-            window.print();
-        }
+        function triggerPrintExport() { window.print(); }
 
         function showToast(text, type = 'success') {
             const stack = document.getElementById('toast-stack');
@@ -1655,7 +1688,7 @@
 
         function sendWeeklyDigestPreview() {
             if (state.plan !== 'premium') {
-                openUpgradeModal('Le Pilote Automatique (envoi hebdomadaire du lundi matin) est inclus en Mode Premium');
+                openUpgradeModal('Le Pilote Automatique (envoi hebdomadaire du lundi matin) est inclus en Mode complet');
                 return;
             }
             const openReserves = state.vgp.filter(v => v.reserve && !v.reserveCleared).length;
@@ -1666,7 +1699,7 @@
                 <div style="border:1px solid var(--border-strong); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:14px; font-size:0.84rem;">
                     <div style="border-bottom:1px solid var(--border); padding-bottom:10px;">
                         <span class="badge badge-emerald">E-mail automatique Dirigeant • Lundi 08:00</span>
-                        <h2 style="margin-top:6px;">Synthèse Hebdomadaire — Atelier &amp; Services Vendée SAS</h2>
+                        <h2 style="margin-top:6px;">Synthèse Hebdomadaire — Votre entreprise</h2>
                     </div>
                     <p>Bonjour, voici l'état de votre conformité terrain cette semaine :</p>
                     <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
@@ -1873,10 +1906,6 @@
         }
 
         function saveOnboarding() {
-            if (state.plan !== 'premium' && state.onboarding.length >= FREE_LIMITS.onboarding) {
-                openUpgradeModal(`Limite Free atteinte (${FREE_LIMITS.onboarding} accueils sécurité max)`);
-                return;
-            }
 
             const name = document.getElementById('onb-name').value.trim();
             const status = document.getElementById('onb-status').value;
@@ -1946,7 +1975,7 @@
                     <div style="border-bottom:2px solid var(--navy-900); padding-bottom:10px;">
                         <span class="badge badge-emerald">Art. L.4141-2 ${o.reinforced ? '& Art. L.4154-2 (Poste à risques particuliers)' : ''} Code du travail</span>
                         <h2 style="margin-top:6px;">Attestation d'Accueil &amp; de Formation à la Sécurité</h2>
-                        <p style="color:var(--text-muted);">Atelier &amp; Services Vendée SAS • Réf. ${o.id}</p>
+                        <p style="color:var(--text-muted);">Votre entreprise • Réf. ${o.id}</p>
                     </div>
                     <div class="grid-2" style="background:var(--bg-subtle); padding:12px; border-radius:10px;">
                         <div><strong>Arrivant :</strong> ${o.name} (${o.status})</div>
@@ -1961,7 +1990,7 @@
                         </ul>
                     </div>
                     <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-size:0.75rem; color:var(--text-light);">Document horodaté SafeCheck Pro</span>
+                        <span style="font-size:0.75rem; color:var(--text-light);">Document horodaté RESTEV Prévention</span>
                         <div style="text-align:center;">
                             ${o.sig ? `<img src="${o.sig}" alt="Signature" style="height:56px;">` : '<em>Signé électroniquement</em>'}
                             <div style="font-size:0.72rem; color:var(--text-light);">Signature de l'arrivant</div>
@@ -2021,10 +2050,6 @@
         }
 
         function saveSafetyTalk() {
-            if (state.plan !== 'premium' && state.talks.length >= FREE_LIMITS.talks) {
-                openUpgradeModal(`Limite Free atteinte (${FREE_LIMITS.talks} causerie sécurité max)`);
-                return;
-            }
 
             const themeId = document.getElementById('talk-theme-select').value;
             const themeObj = TALK_LIBRARY.find(t => t.id === themeId) || TALK_LIBRARY[0];
@@ -2084,7 +2109,7 @@
                     <div style="border-bottom:2px solid var(--navy-900); padding-bottom:10px;">
                         <span class="badge badge-emerald">Sensibilisation Sécurité Continue • Art. L.4141-1</span>
                         <h2 style="margin-top:6px;">Feuille d'Émargement — Quart d'Heure Sécurité</h2>
-                        <p style="color:var(--text-muted);">Atelier &amp; Services Vendée SAS • Date : ${formatDateFr(t.date)}</p>
+                        <p style="color:var(--text-muted);">Votre entreprise • Date : ${formatDateFr(t.date)}</p>
                     </div>
                     <p><strong>Thème traité :</strong> ${t.theme}</p>
                     <p><strong>Animateur :</strong> ${t.animator}</p>
@@ -2095,7 +2120,7 @@
                         </ul>
                     </div>
                     <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
-                        <span style="font-size:0.75rem; color:var(--text-light);">Archivé dans SafeCheck Pro</span>
+                        <span style="font-size:0.75rem; color:var(--text-light);">Archivé dans RESTEV Prévention</span>
                         <div style="text-align:center;">
                             ${t.sig ? `<img src="${t.sig}" alt="Émargement" style="height:56px;">` : '<em>Émargement validé</em>'}
                             <div style="font-size:0.72rem; color:var(--text-light);">Signature collective</div>
@@ -2211,10 +2236,6 @@
         }
 
         function addChemical() {
-            if (state.plan !== 'premium' && state.chemicals.length >= FREE_LIMITS.chemicals) {
-                openUpgradeModal(`Limite Free atteinte (${FREE_LIMITS.chemicals} produits chimiques max)`);
-                return;
-            }
 
             const name = document.getElementById('chem-name').value.trim();
             const zone = document.getElementById('chem-zone').value.trim();
@@ -2228,7 +2249,7 @@
 
             const hCodes = hRaw.split(/[\s,;]+/).filter(Boolean);
             const info = classifyCmr(hCodes);
-            const canActivateQr = state.plan === 'premium' || getActiveQrCount() < FREE_LIMITS.qr;
+            const canActivateQr = true;
 
             state.chemicals.unshift({
                 id: `CHM-${Date.now().toString().slice(-4)}`,
@@ -2256,10 +2277,6 @@
             if (!item) return;
 
             if (!item.qrActive) {
-                if (state.plan !== 'premium' && getActiveQrCount() >= FREE_LIMITS.qr) {
-                    openUpgradeModal(`Limite Free atteinte (${FREE_LIMITS.qr} QR Code poste actif max)`);
-                    return;
-                }
                 item.qrActive = true;
                 showToast(`QR Code activé pour "${item.name}".`, 'success');
             } else {
@@ -2345,7 +2362,7 @@
             const item = (type === 'chem' ? state.chemicals : state.vgp).find(x => x.id === id);
             if (!item) return;
             if (!item.qrActive) {
-                openUpgradeModal('Activez d\'abord ce QR Code poste (illimité en Mode Premium)');
+                openUpgradeModal('Activez d\'abord ce QR Code poste (illimité en Mode complet)');
                 return;
             }
             document.getElementById('print-modal-title').textContent = `Étiquette QR Code Terrain — ${item.name}`;
@@ -2357,7 +2374,7 @@
                     <p style="font-size:0.8rem; font-weight:700; color:var(--navy-900);">
                         ${type === 'chem' ? `EPI : ${item.epi}` : `Prochaine VGP : ${formatDateFr(item.dueDate)}`}
                     </p>
-                    <p style="font-size:0.72rem; color:var(--text-light);">Flashez avec votre smartphone pour voir les consignes &amp; EPI • SafeCheck Pro</p>
+                    <p style="font-size:0.72rem; color:var(--text-light);">Flashez avec votre smartphone pour voir les consignes &amp; EPI • RESTEV Prévention</p>
                 </div>
             `;
             document.getElementById('print-modal').classList.add('open');
@@ -2439,10 +2456,6 @@
         // ONGLET 5 : REGISTRE VGP & PASSERELLE DUERP
         // ---------------------------------------------------------------------
         function addVgp() {
-            if (state.plan !== 'premium' && state.vgp.length >= FREE_LIMITS.vgp) {
-                openUpgradeModal(`Limite Free atteinte (${FREE_LIMITS.vgp} équipements VGP max)`);
-                return;
-            }
             const name = document.getElementById('vgp-name').value.trim();
             const periodMonths = parseInt(document.getElementById('vgp-period').value, 10);
             const dueDate = document.getElementById('vgp-due').value;
@@ -2578,7 +2591,7 @@
                     <div style="border-bottom:2px solid var(--navy-900); padding-bottom:10px;">
                         <span class="badge badge-emerald">Passerelle DUERP • Art. R.4121-1 Code du travail</span>
                         <h2 style="margin-top:6px;">Bilan Annuel de Prévention &amp; Plan d'Actions</h2>
-                        <p style="color:var(--text-muted);">Atelier &amp; Services Vendée SAS • Édité le ${new Date().toLocaleDateString('fr-FR')}</p>
+                        <p style="color:var(--text-muted);">Votre entreprise • Édité le ${new Date().toLocaleDateString('fr-FR')}</p>
                     </div>
                     <div>
                         <strong>1. Tours terrain quotidiens (${state.dailyChecks.length}) &amp; Causeries (${state.talks.length})</strong>
@@ -2633,7 +2646,10 @@
             });
 
             initTalkThemes();
+              initTerritorySelectors();
+              initTradeChecklist();
             initAllCanvas();
+            initTradeChecklist();
             renderAll();
         });
 
@@ -2641,7 +2657,125 @@
             resizeCanvas('onb');
             resizeCanvas('talk');
         });
-    </script>
+    
+function setRole(role){
+  state.role = role === 'employee' ? 'employee' : 'manager'; saveState();
+  document.getElementById('btn-role-manager').classList.toggle('active-role',state.role==='manager');
+  document.getElementById('btn-role-employee').classList.toggle('active-role',state.role==='employee');
+  document.querySelectorAll('.nav-tab[data-role]').forEach(x=>x.classList.toggle('hidden',x.dataset.role!==state.role));
+  document.querySelectorAll('.header-actions > .btn').forEach(x=>x.classList.toggle('hidden',state.role==='employee'));
+  switchTab(state.role==='employee'?'employee':'daily');
+  showToast(state.role==='employee'?'Espace salarié activé.':'Espace dirigeant / responsable activé.','info');
+}
+function submitEmployeeReport(){
+  const zone=document.getElementById('emp-zone').value.trim(), desc=document.getElementById('emp-desc').value.trim();
+  if(!zone||!desc){showToast('Renseignez le lieu et décrivez la situation.','warning');return}
+  if(!document.getElementById('emp-consent').checked){showToast('Confirmez que la remontée décrit une situation réelle.','warning');return}
+  const urgency=document.getElementById('emp-urgency').value, suggestion=document.getElementById('emp-suggestion').value.trim();
+  state.employeeReports=state.employeeReports||[];
+  const report={id:'SIG-'+Date.now().toString().slice(-6),date:new Date().toLocaleString('fr-FR'),type:document.getElementById('emp-type').value,urgency,zone,name:document.getElementById('emp-name').value.trim()||'Anonyme',desc,suggestion,status:'Nouveau'};
+  state.employeeReports.unshift(report);
+  state.duerp.unshift({id:'DU-'+Date.now().toString().slice(-4),date:new Date().toISOString().split('T')[0],zone,risk:'[Remontée salarié] '+report.type+' : '+desc,action:suggestion||'À définir par le responsable',done:false});
+  saveState(); renderEmployeeReports();
+  ['emp-zone','emp-name','emp-desc','emp-suggestion'].forEach(id=>document.getElementById(id).value=''); document.getElementById('emp-consent').checked=false; document.getElementById('emp-photo').value=''; document.getElementById('emp-photo-name').textContent='Aucune photo sélectionnée';
+  showToast('Remontée envoyée sous la référence '+report.id+'.','success');
+}
+function renderEmployeeReports(){
+  const box=document.getElementById('employee-report-history'); if(!box)return; const rows=(state.employeeReports||[]).slice(0,5);
+  box.innerHTML=rows.length?rows.map(r=>`<div class="item-row ${r.urgency==='critical'?'danger-border':r.urgency==='high'?'warn-border':''}"><div><strong>${r.id}</strong> <span class="badge ${r.urgency==='critical'?'badge-rose':r.urgency==='high'?'badge-amber':'badge-slate'}">${r.status}</span><p class="subtitle">${r.type} • ${r.zone}<br>${r.date}</p></div></div>`).join(''):'<p class="subtitle">Aucune remontée enregistrée sur cet appareil.</p>';
+}
+document.addEventListener('change',e=>{if(e.target.id==='emp-photo')document.getElementById('emp-photo-name').textContent=e.target.files[0]?.name||'Aucune photo sélectionnée'});
+const originalRenderAll=renderAll; renderAll=function(){originalRenderAll();renderEmployeeReports();};
+
+const VENDEE_COMMUNES=['Aizenay','Aubigny-Les Clouzeaux','Bazoges-en-Paillers','Beaurepaire','Bellevigny','Chavagnes-en-Paillers','Chanverrie','Dompierre-sur-Yon','Essarts-en-Bocage','La Boissiere-de-Montaigu','La Chaize-le-Vicomte','La Copechagniere','La Ferriere','La Gaubretiere','La Genetouze','La Merlatiere','La Rabateliere','La Roche-sur-Yon','Le Poire-sur-Vie','Les Brouzils','Les Herbiers','Les Landes-Genusson','Les Lucs-sur-Boulogne','L Herbergement','Mesnard-la-Barotiere','Montaigu-Vendee','Montreverd','Mortagne-sur-Sevre','Mouchamps','Mouilleron-le-Captif','Nesmy','Rives-de-l Yon','Rocheserviere','Saint-Denis-la-Chevasse','Saint-Fulgent','Saint-Laurent-sur-Sevre','Saint-Martin-des-Noyers','Saint-Paul-en-Pareds','Saint-Philbert-de-Bouaine','Sainte-Cecile','Sevremont','Tiffauges','Treize-Septiers','Venansault','Vendrennes'];
+const SECTOR_DATA={
+'industrie_agro':{label:'Industrie agroalimentaire',jobs:['Production / conditionnement','Maintenance industrielle','Nettoyage industriel','Laboratoire / qualite','Logistique / expedition','Abattoir / decoupe'],risks:['Machines et coupures','Froid','Bruit','TMS et gestes repetitifs','Produits de nettoyage','Glissades','Travail en horaires decales']},
+'industrie_metal':{label:'Industrie metallurgie, mecanique et plasturgie',jobs:['Usinage','Soudage','Chaudronnerie','Assemblage','Maintenance','Peinture industrielle','Injection plastique'],risks:['Machines','Fumees de soudage','Bruit','Projections','Manutention','Huiles et solvants','Incendie']},
+'bois_ameublement':{label:'Bois, ameublement et fabrication',jobs:['Menuiserie industrielle','Ebénisterie','Fabrication de meubles','Pose / agencement','Maintenance','Logistique'],risks:['Poussieres de bois','Machines coupantes','Bruit','Manutention','Colles et vernis','Incendie / ATEX']},
+'btp':{label:'BTP et travaux publics',jobs:['Gros oeuvre','Maconnerie','Couverture','Electricite','Plomberie / chauffage','Peinture','Menuiserie pose','Travaux publics / VRD'],risks:['Chutes de hauteur','Manutention','Silice','Amiante','Electricite','Engins et coactivite','Bruit et vibrations']},
+'automobile':{label:'Automobile, garages et carrosserie',jobs:['Mecanique automobile','Carrosserie','Peinture','Controle technique','Depannage','Vente / accueil'],risks:['Ponts elevateurs','Huiles et carburants','Gaz echappement','Solvants / CMR','Batteries','Manutention','Essais routiers']},
+'agriculture':{label:'Agriculture, elevage, espaces verts',jobs:['Elevage','Culture','Maraichage','CUMA / ETA','Paysagisme','Maintenance agricole'],risks:['Machines agricoles','Animaux','Produits phytosanitaires','Bruit','Chutes','Risque biologique','Travail isole']},
+'commerce':{label:'Commerce et grande distribution',jobs:['Mise en rayon','Caisse','Boucherie / charcuterie','Boulangerie','Poissonnerie','Drive / preparation','Direction / accueil'],risks:['Manutention','Coupures','Froid','Glissades','Travail repetitif','Agressions','Horaires atypiques']},
+'chr':{label:'Cafes, hotels, restaurants et tourisme',jobs:['Cuisine','Service en salle','Plonge','Entretien des chambres','Reception','Camping / maintenance'],risks:['Brulures','Coupures','Glissades','Manutention','Produits chimiques','Rythmes soutenus','Travail saisonnier']},
+'sante_social':{label:'Sante, medico-social et aide a domicile',jobs:['Aide a domicile','EHPAD / soins','Cabinet medical','Ambulance','Petite enfance','Handicap / accompagnement'],risks:['Manutention de personnes','Risque biologique','Risque routier','Agressions','Travail isole','Charge mentale','Horaires decales']},
+'logistique':{label:'Transport, logistique et entreposage',jobs:['Conduite PL / VUL','Cariste','Preparation de commandes','Quai / reception','Livraison','Exploitation'],risks:['Risque routier','Chariots et pietons','Quais','Manutention','Chutes de plain-pied','Horaires decales','Fatigue']},
+'proprete':{label:'Proprete, dechets et blanchisserie',jobs:['Nettoyage de locaux','Nettoyage industriel','Collecte de dechets','Tri','Blanchisserie','Laverie'],risks:['Produits chimiques','Risque biologique','TMS','Objets piquants','Machines','Glissades','Horaires decales']},
+'tertiaire':{label:'Tertiaire, bureaux, banques et services',jobs:['Travail administratif','Accueil','Commercial itinerant','Informatique','Centre d appels','Management'],risks:['Ecran','Sedentarite','RPS','Risque routier','Agressions externes','Incendie','Teletravail']},
+'coiffure_beaute':{label:'Coiffure, esthetique et soins',jobs:['Coiffure','Barbier','Esthetique','Prothesie ongulaire','Spa / bien-etre'],risks:['Produits allergisants','Postures debout','Gestes repetitifs','Risque biologique','Coupures','Ventilation']},
+'loisirs':{label:'Sport, loisirs, associations et culture',jobs:['Animation','Entretien equipements','Accueil public','Evenementiel','Sport / encadrement','Spectacle'],risks:['Accueil du public','Manutention','Travail isole','Nuisances sonores','Montage / demontage','Deplacements']}
+};
+function initTerritorySelectors(){
+ const c=document.getElementById('profile-commune'),sec=document.getElementById('profile-sector'); if(!c||!sec)return;
+ c.innerHTML='<option value="">Selectionner une commune</option>'+VENDEE_COMMUNES.map(x=>`<option>${x}</option>`).join('');
+ sec.innerHTML='<option value="">Selectionner un secteur</option>'+Object.entries(SECTOR_DATA).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
+ const pf=state.companyProfile||{}; ['centre','commune','sector','size','org'].forEach(k=>{const e=document.getElementById('profile-'+k);if(e&&pf[k])e.value=pf[k]}); updateSectorProfile(); if(pf.job)document.getElementById('profile-job').value=pf.job; renderCompanyProfile();
+}
+function updateSectorProfile(){
+ const key=document.getElementById('profile-sector')?.value, d=SECTOR_DATA[key],j=document.getElementById('profile-job'),box=document.getElementById('sector-risk-preview'); if(!j||!box)return;
+ if(!d){j.innerHTML='<option value="">Choisir d abord un secteur</option>';box.innerHTML='<p class="subtitle">Selectionnez un secteur pour afficher les principaux risques a integrer.</p>';return}
+ j.innerHTML='<option value="">Selectionner le metier</option>'+d.jobs.map(x=>`<option>${x}</option>`).join('');
+ box.innerHTML=`<strong>Risques prioritaires proposes</strong><div class="risk-tags">${d.risks.map(x=>`<span class="risk-tag">${x}</span>`).join('')}</div>`;
+}
+function saveCompanyProfile(){
+ const profile={centre:document.getElementById('profile-centre').value,commune:document.getElementById('profile-commune').value,sector:document.getElementById('profile-sector').value,job:document.getElementById('profile-job').value,size:document.getElementById('profile-size').value,org:document.getElementById('profile-org').value};
+ if(!profile.centre||!profile.commune||!profile.sector||!profile.job){showToast('Selectionnez le centre, la commune, le secteur et le metier.','warning');return}
+ state.companyProfile=profile;saveState();renderCompanyProfile();showToast('Profil territorial enregistre : les contenus sont personnalises.','success');
+}
+function renderCompanyProfile(){const st=document.getElementById('profile-status'),pf=state.companyProfile;if(!st)return;if(!pf){st.textContent='A configurer';st.className='badge badge-amber';return}st.textContent='Profil actif';st.className='badge badge-emerald';}
+
+const TRADE_CHECKLISTS={
+ 'Industrie agroalimentaire':{
+  'Production / conditionnement':['Protecteurs machines et arrêts d’urgence opérationnels|Aucun carter neutralisé, accès aux arrêts libre','Sols, évacuations et zones humides maîtrisés|Absence de graisse, eau stagnante ou obstacle','EPI d’hygiène et de sécurité adaptés portés|Chaussures antidérapantes, protections auditives, gants selon tâche','Produits de nettoyage identifiés et séparés|Étiquetage présent, dosage maîtrisé, aucune incompatibilité'],
+  'Nettoyage industriel':['Machine consignée avant nettoyage|Arrêt, séparation des énergies et condamnation si accès dangereux','Produit, dosage et FDS vérifiés|Aucun mélange, contenant étiqueté, ventilation adaptée','EPI chimiques compatibles disponibles|Gants vérifiés selon FDS, lunettes/visière, protection respiratoire si requise','Zone balisée et sol rendu non glissant|Interdiction d’accès et remise en service contrôlée'],
+  'Maintenance industrielle':['Énergies identifiées et consignation appliquée|Électrique, pneumatique, hydraulique, mécanique et thermique','Autorisation et balisage de l’intervention|Coactivité et remise en marche empêchée','Outillage et moyens d’accès vérifiés|Outil adapté, escabeau/plateforme en bon état','Essai et déconsignation organisés|Carter remis, zone évacuée, information des opérateurs']},
+ 'Métallurgie / mécanique':{
+  'Soudage / chaudronnerie':['Aspiration des fumées positionnée à la source|Bras aspirant proche du point d’émission','Écran de soudage et zone incendie sécurisés|Tiers protégés, combustibles éloignés, extincteur accessible','EPI soudage complets et en bon état|Cagoule adaptée, gants cuir, vêtements couvrants, chaussures','Bouteilles de gaz et flexibles vérifiés|Bouteilles arrimées, clapets présents, aucune fuite'],
+  'Usinage':['Carter et interverrouillage fonctionnels|Aucune neutralisation, porte fermée avant cycle','Pièce et outil correctement bridés|Clé retirée, montage adapté, vitesse cohérente','Copeaux retirés avec outil dédié|Jamais à la main ni à la soufflette vers le corps','Sol et bac à huile maîtrisés|Pas de fuite, absorbant disponible, circulation dégagée'],
+  'Peinture industrielle':['Ventilation/cabine en fonctionnement|Débit perceptible, filtres et voyants sans anomalie','Produits et déchets fermés et identifiés|Quantité minimale au poste, chiffons en contenant adapté','EPI conformes à la FDS|Gants compatibles, lunettes, combinaison, protection respiratoire','Sources d’inflammation supprimées|Mise à la terre, interdiction flamme/étincelle respectée']},
+ 'Bois / ameublement':{
+  'Menuiserie atelier':['Aspiration bois démarrée et raccordée|Captage sur chaque machine utilisée','Protecteurs, guides et poussoirs disponibles|Réglage avant démarrage, mains hors zone dangereuse','Poussières et chutes évacuées|Pas d’accumulation au sol ou près d’une source chaude','EPI adaptés portés|Protection auditive, lunettes, chaussures, masque selon empoussièrement'],
+  'Pose / agencement':['Zone client ou chantier balisée|Tiers éloignés de la coupe et du levage','Machine portative et aspiration vérifiées|Câble, batterie, carter et lame sans défaut','Manutention des panneaux préparée|Aide mécanique ou port à deux selon dimensions','Travail en hauteur sécurisé|Plateforme adaptée, aucun appui improvisé']},
+ 'BTP / travaux publics':{
+  'Maçonnerie / gros œuvre':['Accès, fouilles et rives protégés|Garde-corps, blindage ou balisage selon situation','Matériel de coupe avec arrosage/aspiration|Réduction des poussières de silice à la source','Manutention mécanisée organisée|Grue, chariot, lève-matériaux ou aide à deux','EPI chantier portés|Casque, chaussures, gants, lunettes et audition selon tâche'],
+  'Couverture':['Protection collective installée avant accès|Échafaudage, garde-corps ou filet prioritaire','Accès toiture sécurisé|Échelle arrimée et dépassant le niveau d’accès','Météo et fragilité toiture vérifiées|Vent, pluie, plaques translucides et amiante repérés','Antichute individuel vérifié si nécessaire|Harnais, longe et ancrage adaptés au tirant d’air'],
+  'Électricité':['Installation identifiée et consignation réalisée|Séparation, condamnation, VAT et mise à la terre si nécessaire','Habilitation adaptée à l’opération|Titre valide et limites respectées','Outillage et EPI isolants contrôlés|VAT, gants, écran facial et tapis selon opération','Zone balisée et pièces nues protégées|Accès tiers empêché, voisinage électrique maîtrisé'],
+  'Travaux publics / VRD':['DICT, réseaux et marquage-piquetage disponibles|Repérage cohérent avant terrassement','Séparation engins/piétons organisée|Plan de circulation, signaleur et angles morts maîtrisés','Fouille sécurisée|Talutage/blindage, accès et déblais éloignés du bord','Engin contrôlé avant utilisation|Freins, avertisseurs, caméra, fuite et attache rapide']},
+ 'Automobile / garage':{
+  'Mécanique automobile':['Pont élévateur et points de levage vérifiés|Véhicule centré, bras verrouillés, zone libre','Captage des gaz d’échappement raccordé|Essais moteur en intérieur sous aspiration','Fluides et batteries manipulés en sécurité|Rétention, bouchons, chargeur adapté et ventilation','Outillage et sol sans anomalie|Clé dynamométrique, flexible, fuite ou obstacle signalé'],
+  'Carrosserie / peinture':['Cabine et ventilation en service|Filtres, pression et absence d’alarme contrôlés','Préparation avec aspiration des poussières|Ponceuse aspirante et nettoyage adapté','Produits vérifiés selon FDS|Étiquetage, incompatibilités, quantité au poste et déchets','EPI peinture adaptés|Gants, combinaison et protection respiratoire selon FDS'],
+  'Dépannage / remorquage':['Véhicule d’intervention visible et positionné en protection|Gyrophare, triangle et gilet haute visibilité','Zone routière évaluée avant descente|Trafic, pente et espace de repli identifiés','Arrimage et treuil vérifiés|Câble/sangle sans défaut, personne hors zone de rupture','Communication et procédure d’urgence disponibles|Téléphone chargé, localisation et contact connus']},
+ 'Agriculture / espaces verts':{
+  'Paysagisme':['Machine contrôlée avant démarrage|Carter, poignée homme-mort, lame/fil et bruit anormal','Zone de projection balisée|Tiers, véhicules et vitrages protégés','EPI adaptés à la tâche portés|Visière/lunettes, audition, gants, chaussures, pantalon anti-coupure si tronçonneuse','Carburant et batterie manipulés moteur arrêté|Remplissage à froid, absence de fuite ou source d’inflammation'],
+  'Élevage':['Comportement des animaux et voie de fuite évalués|Barrière, couloir et intervention à plusieurs si nécessaire','Équipements d’élevage sécurisés|Protecteurs, électricité et arrêts accessibles','Risque biologique maîtrisé|Hygiène des mains, plaies protégées et EPI adaptés','Travail isolé organisé|Téléphone, alerte et horaire de retour connus']},
+ 'Commerce / distribution':{
+  'Mise en rayon':['Palettes et rolls stables hors circulation|Freins mis, charge non débordante, allées libres','Moyen d’accès adapté disponible|Marchepied sécurisé, aucune montée sur mobilier','Charges lourdes traitées avec aide|Transpalette ou port à deux, rotation des tâches','Issues et équipements incendie accessibles|Aucun stockage devant porte ou extincteur'],
+  'Boucherie / charcuterie':['Machines coupantes sécurisées|Protecteurs en place, arrêt accessible, poussoir utilisé','Couteaux et gants adaptés|Rangement dédié, gant anti-coupure selon opération','Froid et sols maîtrisés|Chaussures antidérapantes, condensation et graisse retirées','Nettoyage effectué machine arrêtée|Débranchée/consignée avant démontage dangereux']},
+ 'Hôtellerie / restauration':{
+  'Cuisine':['Sols secs et circulations dégagées|Liquides nettoyés immédiatement, cartons évacués','Couteaux et machines utilisés avec protections|Rangement, poussoirs et arrêt avant nettoyage','Cuisson et huile chaude maîtrisées|Queues tournées, friteuse stable, eau éloignée de l’huile','Produits de nettoyage séparés des denrées|Étiquetage, aucun mélange, local ventilé'],
+  'Entretien des chambres':['Chariot stable et produits identifiés|Aucun transvasement non étiqueté','Lit et sanitaires traités avec gestes adaptés|Réglage, alternance et outils à manche télescopique','Sol mouillé signalé|Balisage maintenu jusqu’au séchage','Travail isolé et accès chambre organisés|Téléphone/alerte et conduite à tenir disponibles']},
+ 'Santé / médico-social':{
+  'Aide à domicile':['Conditions d’accès et présence d’animaux évaluées|Entrée, éclairage, encombrement et agressivité signalés','Aide technique disponible pour la manutention|Lève-personne, drap de glisse ou transfert à deux','Risque biologique maîtrisé|Gants selon soin, hygiène des mains, DASRI si nécessaire','Déplacement et travail isolé sécurisés|Planning réaliste, téléphone chargé, alerte connue'],
+  'EHPAD / soins':['Manutention du résident préparée|Capacités évaluées, aide technique et collègue sollicités','Matériel de soin et chambre dégagés|Freins, câbles et passages sans obstacle','Précautions standard appliquées|Hygiène des mains, EPI et élimination des déchets','Agression ou tension anticipée|Information transmise, moyen d’appel et renfort disponibles']},
+ 'Transport / logistique':{
+  'Cariste':['Contrôle avant prise de poste réalisé|Freins, direction, fourches, chaînes, avertisseur et fuite','Autorisation et CACES adaptés|Catégorie et site conformes, ceinture utilisée','Circulation séparée des piétons|Portes, intersections, miroirs et vitesse maîtrisés','Charge stable et visibilité conservée|Capacité respectée, marche arrière si vue masquée'],
+  'Préparation de commandes':['Rayonnages et palettes sans dommage visible|Charge stable, lisse non déformée, anomalie signalée','Aide de manutention utilisée|Transpalette, hauteur de prise et poids adaptés','Circulation des engins anticipée|Traversée uniquement après contact visuel','Quai et portes sécurisés|Butoir, niveleur, calage et risque de chute contrôlés'],
+  'Conduite / livraison':['Véhicule contrôlé avant départ|Pneus, feux, rétroviseurs, chargement et documents','Chargement arrimé et accès aux colis organisé|Sangles, séparation cabine et ordre de livraison','Téléphone non manipulé en conduite|Navigation réglée à l’arrêt, appels en mode mains libres selon règles entreprise','Fatigue et météo prises en compte|Pause, hydratation et adaptation de l’itinéraire']},
+ 'Propreté / déchets':{
+  'Nettoyage de locaux':['Produits identifiés et dosage respecté|Aucun mélange, FDS accessible, ventilation si nécessaire','Zone humide balisée|Panneau visible et progression organisée','Matériel électrique sans défaut|Câbles, prises et monobrosse vérifiés','Gestes et outils adaptés|Manche télescopique, alternance et chariot organisé'],
+  'Collecte / tri des déchets':['Déchets piquants, coupants ou chimiques repérés|Aucune prise à la main sans visibilité','Machine/compacteur sécurisé|Accès interdit en fonctionnement, consignation avant débourrage','Circulation véhicule/piéton maîtrisée|Haute visibilité et contact avec conducteur','Hygiène et EPI adaptés|Gants, lavage des mains et procédure d’exposition']},
+ 'Tertiaire / services':{
+  'Travail de bureau':['Écran et siège réglés|Haut de l’écran au niveau des yeux, pieds en appui','Clavier, souris et documents à portée|Épaules relâchées, avant-bras soutenus','Circulation et câbles dégagés|Aucun risque de chute, issue accessible','Organisation de la journée soutenable|Pauses visuelles, alternance et priorités réalistes'],
+  'Commercial itinérant':['Véhicule et documents contrôlés|Pneus, niveaux, assurance et équipements saisonniers','Trajet préparé avant départ|Navigation réglée à l’arrêt, temps de pause intégré','Matériel transporté arrimé|Ordinateur, échantillons et bagages sécurisés','Rendez-vous et travail isolé tracés|Contact, localisation et procédure d’alerte connus']},
+ 'Coiffure / esthétique':{
+  'Coiffure':['Produits techniques identifiés et poste ventilé|Gants adaptés pour coloration/décoloration, contenants fermés','Matériel électrique contrôlé|Câbles, prises et appareils éloignés de l’eau','Sol sec et cheveux évacués|Risque de glissade traité immédiatement','Posture et hauteur de travail ajustées|Tabouret, alternance et matériel à portée'],
+  'Esthétique / onglerie':['Ventilation/aspiration locale utilisée|Captage des poussières et vapeurs au plus près','Produits fermés et étiquetés|Pas de transvasement anonyme, quantité minimale au poste','Hygiène du matériel réalisée|Nettoyage/désinfection et consommables à usage adapté','Posture et éclairage réglés|Appui des avant-bras, siège et lampe ajustés']}
+};
+let currentDailyItems=[];
+function initTradeChecklist(){const sec=document.getElementById('daily-sector');if(!sec)return;sec.innerHTML=Object.keys(TRADE_CHECKLISTS).map(x=>`<option>${x}</option>`).join('');const pf=state.companyProfile||{};const sectorLabel=SECTOR_DATA[pf.sector]?.label||'';const matched=Object.keys(TRADE_CHECKLISTS).find(k=>sectorLabel.toLowerCase().includes(k.split(' / ')[0].toLowerCase()))||Object.keys(TRADE_CHECKLISTS)[0];sec.value=matched;populateDailyJobs();const job=document.getElementById('daily-job');if(pf.job&&[...job.options].some(o=>o.value===pf.job)){job.value=pf.job;applyTradeChecklist();}}
+function populateDailyJobs(){const sec=document.getElementById('daily-sector').value,j=document.getElementById('daily-job');j.innerHTML=Object.keys(TRADE_CHECKLISTS[sec]).map(x=>`<option>${x}</option>`).join('');applyTradeChecklist();}
+function getContextSuffix(i){const c=document.getElementById('daily-context')?.value;if(c==='visit')return ['Observation de la situation réelle et échange avec l’opérateur','Vérification des écarts visibles et des accès','Contrôle des protections et pratiques collectives','Traçabilité immédiate de toute anomalie'][i];if(c==='mobile')return ['Vérification avant démarrage sur le lieu d’intervention','Prise en compte de la coactivité et de l’environnement','Matériel mobile et EPI adaptés au chantier','Balisage, accès secours et repli organisés'][i];return '';}
+function applyTradeChecklist(){const sec=document.getElementById('daily-sector')?.value,job=document.getElementById('daily-job')?.value;if(!sec||!job)return;currentDailyItems=TRADE_CHECKLISTS[sec][job];dailyAnswers=['OK','OK','OK','OK'];const box=document.getElementById('daily-checklist-rows');box.innerHTML=currentDailyItems.map((v,i)=>{const [q,h]=v.split('|'),suffix=getContextSuffix(i);return `<div class="check-row state-ok" data-idx="${i}"><span style="font-size:.86rem;font-weight:600">${i+1}. ${q}<small>${h}${suffix?' • '+suffix:''}</small></span><div class="toggle-pair"><button type="button" class="sel-ok" onclick="setDailyItem(${i},'OK')">OK</button><button type="button" onclick="setDailyItem(${i},'KO')">Anomalie</button><button type="button" onclick="setDailyItem(${i},'NA')">N/A</button></div></div>`}).join('');document.getElementById('daily-trade-info').innerHTML=`<strong>${job}</strong> · ${sec} · 4 contrôles prioritaires adaptés au métier. Une anomalie sera transférée au plan d’actions DUERP.`;const zone=document.getElementById('daily-zone');if(zone)zone.value=job;}
+</script>
 </body>
 </html>
 ```
