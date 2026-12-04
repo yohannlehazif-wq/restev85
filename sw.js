@@ -18,3 +18,8 @@
     }
   ]
 }
+'./assets/logo.png',
+'./assets/check-machine.png',
+'./assets/check-height.png',
+'./assets/check-forklift.png',
+'./assets/check-fire.png'
