@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RESTEV Terrain — Prévention adaptative illustrée 2026.12.04.2</title>
+    <title>RESTEV Terrain — Profil entreprise → vérification illustrée 2026.12.04.3</title>
     <style>
         :root {
             --bg-page: #F8FAFC;
@@ -778,9 +778,8 @@ header{background:#fff;color:var(--text-main);border-bottom:4px solid var(--rest
         <!-- ================================================================= -->
         <!-- ONGLET 1 : QUOTIDIEN & PILOTE AUTO                                -->
         <!-- ================================================================= -->
-        <section id="panel-daily" class="view-panel active"><div class="adaptive-card card"><div class="adaptive-head"><div><span class="badge badge-restev">PRÉVENTION ADAPTATIVE</span><h2>Mon activité</h2><p class="subtitle">Sélectionnez le secteur puis le métier : les contrôles, risques, EPI, causeries et ressources s’adaptent automatiquement.</p></div><span id="adaptive-status" class="badge badge-amber">À configurer</span></div><div class="adaptive-selects"><div class="field"><label>Secteur</label><select id="adaptive-sector" onchange="populateAdaptiveJobs()"><option value="">Sélectionner un secteur</option><option value="chr">Café, hôtel, restaurant</option><option value="btp">BTP et travaux publics</option><option value="industry">Industrie et maintenance</option><option value="logistics">Transport et logistique</option><option value="commerce">Commerce et distribution</option><option value="health">Santé et aide à domicile</option><option value="office">Bureaux et services</option></select></div><div class="field"><label>Métier</label><select id="adaptive-job" onchange="applyAdaptiveProfile()"><option value="">Choisir d’abord un secteur</option></select></div></div><div id="adaptive-preview" class="adaptive-preview"><span>Choisissez votre activité pour personnaliser toute la prévention.</span></div></div>
-<div class="card territory-card">
- <div class="card-header"><div><span class="badge badge-restev">Paramétrage territorial RESTEV</span><h2 style="margin-top:7px">Profil de l'entreprise vendéenne</h2><p class="subtitle">Les choix adaptent les métiers, risques, contrôles et remontées proposés dans l'application.</p></div><span id="profile-status" class="badge badge-amber">À configurer</span></div>
+        <section id="panel-daily" class="view-panel active"><div class="card territory-card">
+ <div class="card-header"><div><span class="badge badge-restev">CONFIGURATION UNIQUE RESTEV</span><h2 style="margin-top:7px">Profil de l’entreprise vendéenne</h2><p class="subtitle">Ce profil devient l’unique point de configuration. Après enregistrement, la vérification terrain illustrée correspondant au métier s’ouvre automatiquement.</p></div><span id="profile-status" class="badge badge-amber">À configurer</span></div>
  <div class="form-grid">
   <div class="field"><label>Centre RESTEV *</label><select id="profile-centre"><option value="">Sélectionner</option><option>La Roche-sur-Yon</option><option>Les Essarts</option><option>Les Herbiers</option><option>Montaigu</option></select></div>
   <div class="field"><label>Commune *</label><select id="profile-commune"><option value="">Sélectionner une commune</option></select></div>
@@ -790,7 +789,7 @@ header{background:#fff;color:var(--text-main);border-bottom:4px solid var(--rest
   <div class="field"><label>Organisation</label><select id="profile-org"><option>Site fixe</option><option>Chantiers / interventions extérieures</option><option>Multi-sites</option><option>Travail itinérant</option><option>Mixte</option></select></div>
  </div>
  <div id="sector-risk-preview" class="risk-preview"><p class="subtitle">Sélectionnez un secteur pour afficher les principaux risques à intégrer.</p></div>
- <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn btn-restev" onclick="saveCompanyProfile()">Enregistrer le profil</button></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn btn-restev" onclick="saveCompanyProfile()">Enregistrer et ouvrir la vérification métier</button></div>
 </div>
             <!-- Pilote Automatique — Résumé Hebdomadaire du Lundi Matin -->
             <div class="autopilot-card">
@@ -2727,10 +2726,35 @@ function updateSectorProfile(){
  j.innerHTML='<option value="">Selectionner le metier</option>'+d.jobs.map(x=>`<option>${x}</option>`).join('');
  box.innerHTML=`<strong>Risques prioritaires proposes</strong><div class="risk-tags">${d.risks.map(x=>`<span class="risk-tag">${x}</span>`).join('')}</div>`;
 }
+const PROFILE_TO_ADAPTIVE={
+'industrie_agro':{sector:'industry',defaultJob:'maintenance',jobs:{'Maintenance industrielle':'maintenance'}},
+'industrie_metal':{sector:'industry',defaultJob:'maintenance',jobs:{'Maintenance':'maintenance','Usinage':'maintenance','Soudage':'maintenance','Chaudronnerie':'maintenance','Peinture industrielle':'maintenance'}},
+'bois_ameublement':{sector:'industry',defaultJob:'maintenance',jobs:{}},
+'btp':{sector:'btp',defaultJob:'masonry',jobs:{'Gros oeuvre':'masonry','Maconnerie':'masonry','Travaux publics / VRD':'masonry','Electricite':'electrician'}},
+'automobile':{sector:'industry',defaultJob:'maintenance',jobs:{}},
+'agriculture':{sector:'industry',defaultJob:'maintenance',jobs:{}},
+'commerce':{sector:'commerce',defaultJob:'shelf',jobs:{'Mise en rayon':'shelf','Drive / preparation':'shelf'}},
+'chr':{sector:'chr',defaultJob:'kitchen',jobs:{'Cuisine':'kitchen','Service en salle':'service','Plonge':'kitchen','Entretien des chambres':'housekeeping','Reception':'service','Camping / maintenance':'housekeeping'}},
+'sante_social':{sector:'health',defaultJob:'homecare',jobs:{'Aide a domicile':'homecare','EHPAD / soins':'homecare','Cabinet medical':'homecare','Ambulance':'homecare','Petite enfance':'homecare','Handicap / accompagnement':'homecare'}},
+'logistique':{sector:'logistics',defaultJob:'forklift',jobs:{'Conduite PL / VUL':'driver','Cariste':'forklift','Preparation de commandes':'forklift','Quai / reception':'forklift','Livraison':'driver','Exploitation':'forklift'}},
+'proprete':{sector:'chr',defaultJob:'housekeeping',jobs:{'Nettoyage de locaux':'housekeeping','Nettoyage industriel':'housekeeping','Blanchisserie':'housekeeping','Laverie':'housekeeping'}},
+'tertiaire':{sector:'office',defaultJob:'desk',jobs:{'Travail administratif':'desk','Accueil':'desk','Commercial itinerant':'desk','Informatique':'desk','Centre d appels':'desk','Management':'desk'}},
+'coiffure_beaute':{sector:'office',defaultJob:'desk',jobs:{}},
+'loisirs':{sector:'office',defaultJob:'desk',jobs:{}}
+};
+function profileToAdaptive(profile){
+ const map=PROFILE_TO_ADAPTIVE[profile.sector]; if(!map)return null;
+ const job=map.jobs[profile.job]||map.defaultJob;
+ const data=ADAPTIVE_PREVENTION[map.sector]?.jobs[job];
+ return data?{sec:map.sector,job,data,sector:ADAPTIVE_PREVENTION[map.sector]}:null;
+}
 function saveCompanyProfile(){
  const profile={centre:document.getElementById('profile-centre').value,commune:document.getElementById('profile-commune').value,sector:document.getElementById('profile-sector').value,job:document.getElementById('profile-job').value,size:document.getElementById('profile-size').value,org:document.getElementById('profile-org').value};
- if(!profile.centre||!profile.commune||!profile.sector||!profile.job){showToast('Selectionnez le centre, la commune, le secteur et le metier.','warning');return}
- state.companyProfile=profile;saveState();renderCompanyProfile();showToast('Profil territorial enregistre : les contenus sont personnalises.','success');
+ if(!profile.centre||!profile.commune||!profile.sector||!profile.job){showToast('Sélectionnez le centre, la commune, le secteur et le métier.','warning');return}
+ state.companyProfile=profile;saveState();renderCompanyProfile();
+ const p=profileToAdaptive(profile);
+ if(p){localStorage.setItem('restev_adaptive_sector',p.sec);localStorage.setItem('restev_adaptive_job',p.job);adaptVisualChecks(p);adaptTalkThemes(p);adaptResources(p);showToast('Profil enregistré. Ouverture de la vérification '+p.data.label+'.','success');switchTab('inspections');setTimeout(()=>document.getElementById('adaptive-check-card')?.scrollIntoView({behavior:'smooth',block:'start'}),250)}
+ else {showToast('Profil enregistré. La vérification générique reste disponible.','info');switchTab('inspections')}
 }
 function renderCompanyProfile(){const st=document.getElementById('profile-status'),pf=state.companyProfile;if(!st)return;if(!pf){st.textContent='A configurer';st.className='badge badge-amber';return}st.textContent='Profil actif';st.className='badge badge-emerald';}
 
@@ -2789,12 +2813,12 @@ function adaptVisualChecks(p){
   b.innerHTML=`<figure class="check-figure adaptive-scene"><img src="${image}" alt="Situation de travail ${p.data.label} avec quatre points de contrôle">${buildAdaptiveMarkers(p,key)}<div class="adaptive-scene-title"><h3>${p.data.label}</h3><p>${p.sector.label}</p></div></figure><b>Vérification terrain : ${p.data.label}</b><small>Cliquez sur un repère numéroté pour contrôler directement ce point.</small>`;
  }
  const label=document.getElementById('adaptive-inspection-label');
- if(label){label.innerHTML=`Profil actif : ${p.sector.label} › ${p.data.label}<br><button type="button" class="adaptive-reset" onclick="resetAdaptiveProfile(event)">Changer de métier</button>`;label.classList.remove('hidden')}
+ if(label){label.innerHTML=`Profil actif : ${p.sector.label} › ${p.data.label}<br><button type="button" class="adaptive-reset" onclick="resetAdaptiveProfile(event)">Modifier le profil entreprise</button>`;label.classList.remove('hidden')}
 }
-function resetAdaptiveProfile(e){e?.stopPropagation();localStorage.removeItem('restev_adaptive_sector');localStorage.removeItem('restev_adaptive_job');document.getElementById('adaptive-sector').value='';document.getElementById('adaptive-job').innerHTML='<option value="">Choisir d’abord un secteur</option>';document.getElementById('adaptive-status').textContent='À configurer';document.getElementById('adaptive-status').className='badge badge-amber';document.getElementById('adaptive-preview').innerHTML='<span>Choisissez votre activité pour personnaliser toute la prévention.</span>';document.querySelector('.visual-check-grid')?.classList.remove('adaptive-active');document.getElementById('adaptive-check-card')?.remove();document.getElementById('adaptive-inspection-label')?.classList.add('hidden');showToast('Profil métier réinitialisé.','info')}
+function resetAdaptiveProfile(e){e?.stopPropagation();localStorage.removeItem('restev_adaptive_sector');localStorage.removeItem('restev_adaptive_job');document.querySelector('.visual-check-grid')?.classList.remove('adaptive-active');document.getElementById('adaptive-check-card')?.remove();document.getElementById('adaptive-inspection-label')?.classList.add('hidden');switchTab('daily');setTimeout(()=>document.querySelector('.territory-card')?.scrollIntoView({behavior:'smooth',block:'start'}),200);showToast('Modifiez le profil de l’entreprise vendéenne puis enregistrez.','info')}
 function adaptTalkThemes(p){const sel=document.getElementById('talk-theme');if(!sel||!p?.data)return;p.data.talks.forEach(t=>{if(![...sel.options].some(o=>o.text===t))sel.insertBefore(new Option('⭐ '+t,t),sel.options[1])})}
 function adaptResources(p){window.ADAPTIVE_TAGS=[...p.data.risks,...p.data.talks,p.data.label].map(x=>x.toLowerCase())}
-function restoreAdaptiveProfile(){const sec=localStorage.getItem('restev_adaptive_sector'),job=localStorage.getItem('restev_adaptive_job');if(!sec||!job)return;const s=document.getElementById('adaptive-sector');if(!s)return;s.value=sec;populateAdaptiveJobs();document.getElementById('adaptive-job').value=job;applyAdaptiveProfile()}
+function restoreAdaptiveProfile(){const profile=state.companyProfile;if(!profile)return;const p=profileToAdaptive(profile);if(p){localStorage.setItem('restev_adaptive_sector',p.sec);localStorage.setItem('restev_adaptive_job',p.job);adaptVisualChecks(p);adaptTalkThemes(p);adaptResources(p)}}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(restoreAdaptiveProfile,50));
 </script>
 </body>
